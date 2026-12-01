@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4M Store — Produtos Digitais</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner nav-wide">
+      <a href="/" class="brand">4M<span>Store</span> <span class="verified" title="Loja verificada">&#10003;</span></a>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Buscar produto" />
+      </div>
+      <div class="nav-actions">
+        <button id="openLookupBtn" class="btn btn-dark">Meus Pedidos</button>
+        <a href="/admin.html" class="btn btn-primary">Painel Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-glow"></div>
+
+  <div class="container shop">
+    <div class="breadcrumb">Início &rsaquo; Categorias &rsaquo; <strong id="crumbCategory">Todas</strong></div>
+
+    <div class="shop-layout">
+      <aside id="categoryList" class="side-menu"></aside>
+
+      <main>
+        <span class="pill-red">CATEGORIA</span>
+        <h1 id="categoryTitle" class="page-title">Todos os produtos</h1>
+        <div id="catalogGrid" class="grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Checkout -->
+  <dialog id="checkoutModal" class="modal">
+    <div class="modal-header">
+      <div>
+        <span id="modalDeliveryBadge" class="tag"></span>
+        <h2 id="modalTitle">Checkout</h2>
+      </div>
+      <button id="closeCheckoutBtn" class="icon-btn" aria-label="Fechar">&times;</button>
+    </div>
+
+    <p id="modalDescription" class="muted"></p>
+
+    <form id="checkoutForm" class="stack">
+      <div class="field">
+        <label for="customerName">Seu nome</label>
+        <input id="customerName" type="text" required minlength="2" placeholder="Ex: Alex Silva" />
+      </div>
+
+      <div class="field">
+        <label for="customerEmail">Seu e-mail</label>
+        <input id="customerEmail" type="email" required placeholder="voce@dominio.com" />
+      </div>
+
+      <div class="coupon-row">
+        <input id="couponInput" type="text" placeholder="Cupom de desconto (ex: BEMVINDO10)" />
+        <button type="button" id="applyCouponBtn" class="btn btn-secondary">Aplicar</button>
+      </div>
+      <div id="couponFeedback" class="small"></div>
+
+      <div class="price-summary">
+        <div class="row"><span>Subtotal</span><span id="summarySubtotal">R$ 0,00</span></div>
+        <div class="row"><span>Desconto</span><span id="summaryDiscount">- R$ 0,00</span></div>
+        <div class="row total"><span>Total</span><span id="summaryTotal">R$ 0,00</span></div>
+      </div>
+
+      <button type="submit" id="submitOrderBtn" class="btn btn-primary btn-block">Finalizar Pedido</button>
+    </form>
+
+    <div id="checkoutResult" class="result-box hidden"></div>
+  </dialog>
+
+  <!-- Modal Consulta de Pedido -->
+  <dialog id="lookupModal" class="modal">
+    <div class="modal-header">
+      <h2>Consultar Pedido</h2>
+      <button id="closeLookupBtn" class="icon-btn" aria-label="Fechar">&times;</button>
+    </div>
+
+    <form id="lookupForm" class="stack">
+      <div class="field">
+        <label for="lookupOrderId">ID do Pedido</label>
+        <input id="lookupOrderId" type="text" required placeholder="Cole o UUID do seu pedido" />
+      </div>
+      <div class="field">
+        <label for="lookupEmail">E-mail da Compra</label>
+        <input id="lookupEmail" type="email" required placeholder="voce@dominio.com" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Buscar Entrega</button>
+    </form>
+
+    <div id="lookupResult" class="result-box hidden"></div>
+  </dialog>
+
+  <script src="/js/store.js"></script>
+</body>
+</html>

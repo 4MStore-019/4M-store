@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin — Digital Store Pro</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">DIGITAL<span>STORE</span> <small class="admin-pill">ADMIN</small></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">Ver Loja</a>
+        <button id="logoutBtn" class="btn btn-outline hidden">Sair</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Login Token -->
+    <section id="authSection" class="auth-card">
+      <h2>Autenticação do Administrador</h2>
+      <p class="muted">Insira o <code>ADMIN_TOKEN</code> configurado no arquivo <code>.env</code>.</p>
+      <form id="authForm" class="stack">
+        <input id="adminTokenInput" type="password" required placeholder="ADMIN_TOKEN" />
+        <button type="submit" class="btn btn-primary">Entrar no Painel</button>
+      </form>
+      <div id="authError" class="error-text"></div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="adminApp" class="hidden">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="productsTab">Produtos & Arquivos</button>
+        <button class="tab" data-tab="keysTab">Chaves de Licença</button>
+        <button class="tab" data-tab="couponsTab">Cupons</button>
+        <button class="tab" data-tab="ordersTab">Pedidos</button>
+        <button class="tab" data-tab="logsTab">Logs</button>
+      </div>
+
+      <!-- TAB PRODUTOS -->
+      <div id="productsTab" class="tab-panel">
+        <div class="two-col">
+          <div class="panel">
+            <h3>1. Upload de Arquivo Digital (storage/)</h3>
+            <form id="uploadForm" class="stack">
+              <input id="fileInput" type="file" required />
+              <button type="submit" class="btn btn-secondary">Enviar Arquivo</button>
+            </form>
+            <div id="uploadFeedback" class="small"></div>
+            <h4 class="mt">Arquivos disponíveis em storage/</h4>
+            <ul id="storageFilesList" class="simple-list"></ul>
+          </div>
+
+          <div class="panel">
+            <h3>2. Cadastrar Novo Produto</h3>
+            <form id="newProductForm" class="stack">
+              <input id="pTitle" type="text" required placeholder="Título do produto" />
+              <input id="pSlug" type="text" required placeholder="slug-url-amigavel" />
+              <div class="row-2">
+                <input id="pCategory" type="text" value="Ferramentas" placeholder="Categoria" />
+                <input id="pVersion" type="text" value="1.0.0" placeholder="Versão" />
+              </div>
+              <div class="row-2">
+                <input id="pPrice" type="number" step="0.01" min="0" required placeholder="Preço (R$)" />
+                <select id="pDeliveryType">
+                  <option value="file">Arquivo Digital</option>
+                  <option value="license">Chave de Licença</option>
+                  <option value="hybrid">Híbrido (Arquivo + Chave)</option>
+                </select>
+              </div>
+              <input id="pFilePath" type="text" placeholder="Nome do arquivo em storage/ (ex: app.zip)" />
+              <input id="pSummary" type="text" required placeholder="Resumo curto" />
+              <textarea id="pDescription" rows="3" placeholder="Descrição completa"></textarea>
+              <label class="checkbox">
+                <input id="pFeatured" type="checkbox" /> Destacar no topo da loja
+              </label>
+              <button type="submit" class="btn btn-primary">Criar Produto</button>
+            </form>
+            <div id="productFeedback" class="small"></div>
+          </div>
+        </div>
+
+        <div class="panel mt">
+          <h3>Produtos Cadastrados</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Produto</th>
+                  <th>Entrega</th>
+                  <th>Preço</th>
+                  <th>Estoque Keys</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB LICENCAS -->
+      <div id="keysTab" class="tab-panel hidden">
+        <div class="panel">
+          <h3>Adicionar Chaves de Licença em Lote</h3>
+          <form id="addKeysForm" class="stack">
+            <select id="keyProductSelect" required></select>
+            <textarea id="keysTextarea" rows="6" required placeholder="Cole uma chave por linha:&#10;KEY-XXXX-1111&#10;KEY-YYYY-2222"></textarea>
+            <button type="submit" class="btn btn-primary">Importar Chaves</button>
+          </form>
+          <div id="keysFeedback" class="small"></div>
+        </div>
+      </div>
+
+      <!-- TAB CUPONS -->
+      <div id="couponsTab" class="tab-panel hidden">
+        <div class="panel">
+          <h3>Criar Cupom de Desconto</h3>
+          <form id="couponForm" class="row-4">
+            <input id="cCode" type="text" required placeholder="CÓDIGO (ex: VIP20)" />
+            <select id="cType">
+              <option value="percentage">Percentual (%)</option>
+              <option value="fixed">Valor Fixo (centavos)</option>
+            </select>
+            <input id="cValue" type="number" min="1" required placeholder="Valor (ex: 20 ou 1500)" />
+            <input id="cMaxUses" type="number" min="1" placeholder="Limite usos (opcional)" />
+            <button type="submit" class="btn btn-primary">Criar Cupom</button>
+          </form>
+          <div id="couponAdminFeedback" class="small"></div>
+
+          <div class="table-wrap mt">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Tipo</th>
+                  <th>Valor</th>
+                  <th>Usos</th>
+                  <th>Ativo</th>
+                </tr>
+              </thead>
+              <tbody id="couponsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PEDIDOS -->
+      <div id="ordersTab" class="tab-panel hidden">
+        <div class="panel">
+          <h3>Últimos Pedidos</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pedido</th>
+                  <th>Cliente</th>
+                  <th>Produto</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB LOGS -->
+      <div id="logsTab" class="tab-panel hidden">
+        <div class="panel">
+          <h3>Logs de Auditoria</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Ator</th>
+                  <th>Ação</th>
+                  <th>Alvo</th>
+                  <th>Detalhes</th>
+                </tr>
+              </thead>
+              <tbody id="logsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
