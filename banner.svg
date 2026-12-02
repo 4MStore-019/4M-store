@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c1c20"/>
+      <stop offset="1" stop-color="#060607"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="115%" r="75%">
+      <stop offset="0" stop-color="#ff1a1a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ff0000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="85%" cy="-10%" r="50%">
+      <stop offset="0" stop-color="#ff0000" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff0000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff0000" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ff2a2a"/>
+      <stop offset="1" stop-color="#ff0000" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+
+  <rect width="600" height="280" fill="url(#bg)"/>
+  <rect width="600" height="280" fill="url(#grid)"/>
+  <rect width="600" height="280" fill="url(#glow)"/>
+  <rect width="600" height="280" fill="url(#glow2)"/>
+
+  <g stroke="#ff0000" stroke-opacity="0.12" stroke-width="2">
+    <path d="M-20 300L220 -20"/><path d="M40 300L280 -20"/>
+    <path d="M320 300L560 -20"/><path d="M380 300L620 -20"/>
+  </g>
+
+  <g transform="translate(300 140)" fill="none">
+    <path d="M0 -92L92 0L0 92L-92 0Z" stroke="#ff2a2a" stroke-opacity="0.35" stroke-width="1.5"/>
+    <path d="M0 -62L62 0L0 62L-62 0Z" stroke="#ff2a2a" stroke-opacity="0.2" stroke-width="1"/>
+  </g>
+
+  <rect x="120" y="208" width="360" height="2" fill="url(#line)"/>
+  <rect x="190" y="70" width="220" height="1.5" fill="url(#line)" opacity="0.6"/>
+
+  <g stroke="#ff2a2a" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M18 44V18H44"/><path d="M556 18H582V44"/>
+    <path d="M18 236V262H44"/><path d="M582 236V262H556"/>
+  </g>
+</svg>
